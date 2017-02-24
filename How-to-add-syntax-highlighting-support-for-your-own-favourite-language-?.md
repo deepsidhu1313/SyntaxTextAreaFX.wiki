@@ -2,17 +2,17 @@
 
     /jsons /**Contains All the rules for langauages**/
     /src   /**Contains source code**/
-    /../ in.co.s13.  /**package**/
-    /../ langs       /**Contains java files for generating syntax highlighting rules**/
-    /../ meta        /**Contains Base Data Structure and tools**/
-    /../ res         /**Resource Directory**/
-    /../../ json2    /**Stripped files (only special keywords) from json directory but rely on json directory if these doesn't make sense or vice versa**/
-    /../../ css     /**Contains CSS theme for various languages**/
-    /../../../default /** Default theme name and contains all CSS files for correspoding languages**/
+    /./ in.co.s13.syntaxareafx  /**package**/
+    /./ langs       /**Contains java files for generating syntax highlighting rules**/
+    /./ meta        /**Contains Base Data Structure and tools**/
+    /./ res         /**Resource Directory**/
+    /././ json2    /**Stripped files (only special keywords) from json directory but rely on json directory if these doesn't make sense or vice versa**/
+    /././ css     /**Contains CSS theme for various languages**/
+    /./././default /** Default theme name and contains all CSS files for corresponding languages**/
 
 
 
-### Example for adding syntax highlighting support for your favorite language (ansforth94)
+### Example for adding syntax highlighting support for your favourite language (ansforth94)
 
 Check if [SyntaxAreaFX.java](https://github.com/deepsidhu1313/SyntaxTextAreaFX/blob/master/src/in/co/s13/SyntaxTextAreaFX.java) `FILE_TYPES` enum contains the file-extensions from [ansforth94.json](https://github.com/deepsidhu1313/SyntaxTextAreaFX/blob/master/jsons/ansforth94.json)'s globs content under metadata key.
 
@@ -127,10 +127,11 @@ And Last change in Ansforth94.java file is returning `CORE_KEYWORDS` in a `Array
         return keywordList;
     }
 
-and but not least add case for the language under `loadLanguage()` method as
+and last but not least add case for the language under `loadLanguage()` method as
 
      case ansforth94:
                 syntax= new Syntax(new Ansforth94());
                 break;
             
 
+See [Commit](https://github.com/deepsidhu1313/SyntaxTextAreaFX/commit/166aec28ce7724d51ad2c392eca00cff6a52835b) for all the changes
