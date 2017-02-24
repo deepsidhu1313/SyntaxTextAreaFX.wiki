@@ -1,7 +1,7 @@
 # Supported Languages
 - [x] actionscript
 - [x] ada
-- [ ] ansforth94
+- [x] ansforth94
 - [ ] asp
 - [ ] automake
 - [ ] awk
