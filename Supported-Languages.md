@@ -5,8 +5,8 @@
 - [x] asp
 - [x] automake
 - [x] awk
-- [ ] bennugd
-- [ ] bibtex
+- [x] bennugd
+- [x] bibtex
 - [ ] bluespec
 - [ ] boo
 - [ ] c
