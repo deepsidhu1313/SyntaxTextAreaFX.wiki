@@ -3,7 +3,7 @@
 - [x] ada
 - [x] ansforth94
 - [x] asp
-- [ ] automake
+- [x] automake
 - [ ] awk
 - [ ] bennugd
 - [ ] bibtex
