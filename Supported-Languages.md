@@ -4,7 +4,7 @@
 - [x] ansforth94
 - [x] asp
 - [x] automake
-- [ ] awk
+- [x] awk
 - [ ] bennugd
 - [ ] bibtex
 - [ ] bluespec
