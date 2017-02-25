@@ -2,7 +2,7 @@
 - [x] actionscript
 - [x] ada
 - [x] ansforth94
-- [ ] asp
+- [x] asp
 - [ ] automake
 - [ ] awk
 - [ ] bennugd
