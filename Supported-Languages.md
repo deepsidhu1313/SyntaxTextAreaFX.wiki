@@ -7,16 +7,16 @@
 - [x] awk
 - [x] bennugd
 - [x] bibtex
-- [ ] bluespec
-- [ ] boo
-- [ ] c
+- [X] bluespec
+- [X] boo
+- [X] c
 - [ ] cg
 - [ ] changelog
-- [ ] chdr
+- [X] chdr
 - [ ] cmake
 - [ ] cobol
-- [ ] cpp
-- [ ] cpphdr
+- [X] cpp
+- [X] cpphdr
 - [ ] csharp
 - [ ] css
 - [ ] csv
@@ -24,7 +24,7 @@
 - [ ] d
 - [ ] def
 - [ ] desktop
-- [ ] diff
+- [X] diff
 - [ ] docbook
 - [ ] dosbatch
 - [ ] dot
@@ -33,8 +33,8 @@
 - [ ] eiffel
 - [ ] erlang
 - [ ] fcl
-- [ ] forth
-- [ ] fortran
+- [X] forth
+- [X] fortran
 - [ ] fsharp
 - [ ] gap
 - [ ] gdb-log
@@ -75,7 +75,7 @@
 - [ ] nemo_action
 - [ ] netrexx
 - [ ] nsis
-- [ ] objc
+- [X] objc
 - [ ] objj
 - [ ] ocaml
 - [ ] ocl
