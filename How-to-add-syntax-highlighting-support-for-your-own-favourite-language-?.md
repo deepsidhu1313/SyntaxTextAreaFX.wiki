@@ -1,137 +1,81 @@
-### Project's Directory Structure
+This page described an old, pre-Maven directory layout and a generator
+with a couple of real bugs (a stray leading `|` in the compiled pattern,
+among others). Both were fixed in [SyntaxTextAreaFX 1.2.0](https://github.com/deepsidhu1313/SyntaxTextAreaFX/releases/tag/v1.2.0),
+which is also when 100 of the 121 languages `LANGS` lists got rules
+generated this way. This page now describes that current workflow — see
+[Supported Languages](https://github.com/deepsidhu1313/SyntaxTextAreaFX/wiki/Supported-Languages)
+for what's already done.
 
-    /jsons /**Contains All the rules for langauages**/
-    /src   /**Contains source code**/
-    /./ in.co.s13.syntaxareafx  /**package**/
-    /./ langs       /**Contains java files for generating syntax highlighting rules**/
-    /./ meta        /**Contains Base Data Structure and tools**/
-    /./ res         /**Resource Directory**/
-    /././ json2    /**Stripped files (only special keywords) from json directory but rely on json directory if these doesn't make sense or vice versa**/
-    /././ css     /**Contains CSS theme for various languages**/
-    /./././default /** Default theme name and contains all CSS files for corresponding languages**/
+### Project layout
 
+    jsons/                    JSON language definitions (one per language, from gtksourceview)
+    java/                     scratch output of Generator — not a source root, gitignored
+    src/main/java/in/co/s13/syntaxtextareafx/
+        SyntaxTextAreaFX.java     the editor control: LANGS enum, loadLanguage(), IMPLEMENTED set
+        langs/                    one Language implementation per supported language
+        meta/                     Language interface, Syntax wrapper, Generator tool
+    src/main/resources/res/css/default/   per-language CSS themes
 
+### 1. Generate a candidate class
 
-### Example for adding syntax highlighting support for your favourite language (ansforth94)
+`Generator.generateJavaFiles()` (in `meta/Generator.java` — see its class
+Javadoc for the full picture) reads every `jsons/*.json` definition and
+writes a `.java` file per language into `java/`. Compile and run it from
+the repository root:
 
-Check if [SyntaxAreaFX.java](https://github.com/deepsidhu1313/SyntaxTextAreaFX/blob/master/src/in/co/s13/SyntaxTextAreaFX.java) `FILE_TYPES` enum contains the file-extensions from [ansforth94.json](https://github.com/deepsidhu1313/SyntaxTextAreaFX/blob/master/jsons/ansforth94.json)'s globs content under metadata key.
+    mvn -o -q dependency:build-classpath -Dmdep.outputFile=/tmp/cp.txt
+    javac --release 21 -cp "$(cat /tmp/cp.txt)" -d /tmp/out $(find src/main/java -name '*.java')
+    java -cp "/tmp/out:$(cat /tmp/cp.txt)" in.co.s13.syntaxtextareafx.meta.Generator
 
-         "metadata": {"property": [
-        {
-            "name": "mimetypes",
-            "content": "text/x-forth"
-        },
-        {
-            "name": "globs",
-            "content": "*.4th;*.forth"
-        },
-        {
-            "name": "line-comment-start",
-            "content": "\\\\"
-        },
-        {
-            "name": "block-comment-start",
-            "content": "\\("
-        },
-        {
-            "name": "block-comment-end",
-            "content": "\\)"
-        }
-    ]},
+This regenerates **every** language, not just the one you're adding — that's
+expected; only take the one you need out of `java/`.
 
+Not every definition is worth generating as-is: languages whose keywords
+aren't a flat list in the JSON (most of the C family, for example) come out
+with no keyword highlighting at all, and a few definitions embed
+gtksourceview template syntax (like `%{valid-name}`) that isn't valid Java
+regex on its own — `LANGS.j` is the current example of that.
 
-which are `4th` and `forth`.
+### 2. Review it, then wire it in
 
-and Check if [SyntaxAreaFX.java](https://github.com/deepsidhu1313/SyntaxTextAreaFX/blob/master/src/in/co/s13/SyntaxTextAreaFX.java) `LANGS` enum contains `ansforth94` which is also the filename of corresponding file name of CSS file to load with language.
+Copy the file you want from `java/` into
+`src/main/java/in/co/s13/syntaxtextareafx/langs/`, review it, then in
+`SyntaxTextAreaFX.java`:
 
-As we can't use `"4th"` as `enum` element, so we will add that to `ALT_FILE_TYPES` array as a `String`. 
+* add the import,
+* add a `case` in `loadLanguage()`:
 
-       public static String[] ALT_FILE_TYPES = {"4th"};
+      case ansforth94:
+          syntax = new Syntax(new Ansforth94());
+          break;
 
-Now add a case under `getFileTypeFromFileExtension` method for the index of file extension 
+* add the language to the `IMPLEMENTED` `EnumSet`, so
+  `isLanguageImplemented(LANGS.ansforth94)` reports it correctly.
 
-    private FILE_TYPES getFileTypeFromFileExtension(String fileExtension) {
-        FILE_TYPES fileType = null;
-        if (Arrays.asList(ALT_FILE_TYPES).contains(fileExtension)) {
-            int index = Arrays.asList(ALT_FILE_TYPES).indexOf(fileExtension);
-            switch (index) {
-                case 0:
-                    fileType = FILE_TYPES.forth;
-                    break;
-                default:
-                    break;
+`LanguageImplementationsTest` (in `src/test/`) instantiates every
+`Language` implementation and exercises its pattern — run it after wiring
+a new one in. It's what catches an invalid generated regex before a caller
+does.
 
-            }
-        } else {
-            fileType = FILE_TYPES.valueOf(fileExtension);
+### 3. Style it
 
-        }
+Each named capture group your `Pattern` declares needs a matching CSS
+class in `src/main/resources/res/css/default/<language>.css`, e.g. for a
+`(?<COREKEYWORDS>...)` group returning `"core-keywords"` from
+`getStyleClass()`:
 
-        return fileType;
-    }
- 
-where we added 
-
-                case 0:
-                    fileType = FILE_TYPES.forth;
-                    break;
-                
-and we add a case under `getCodingStyleFromFileType()` method for `FILE_TYPES`
-
-           case forth: // element of FILE_TYPES
-                language=LANGS.ansforth94; // element of LANGS and assiging to language
-                break;
-
-Create `Ansforth94.java` file under `in.co.s13.langs` package which implements `Language` from `meta` package.
-
-Each language implement all the three methods from Language Interface
-
-
-From `ansforth94.json` file, create a new array of String as `CORE_KEYWORDS`
-
-        String CORE_KEYWORDS[] = new String[]{"!", "#",..... "\\['\\]", "\\[CHAR\\]","\\]"};
-
-and corresponding String representation for Pattern
-        
-        String CORE_KEYWORDS_PATTERN;
-        CORE_KEYWORDS_PATTERN = "\\b(" + String.join("|", CORE_KEYWORDS) + ")\\b";
-        
-and compile this pattern using
-
-       pattern = Pattern.compile(
-                 "|(?<COREKEYWORDS>" + CORE_KEYWORDS_PATTERN + ")"
-                );
-
-Changes under `getStyleClass()`
-
-       public String getStyleClass(Matcher matcher) {
-               return  matcher.group("COREKEYWORDS") != null ? "core-keywords"
-                       : null;
-           }
-
-where "core-keyword" is the field in "ansforth94.css" file, if it is not present please add and assign color which you think suits best for default theme.
-**(Note: All CSS files and fields are generated randomly by [Generator.java](https://github.com/deepsidhu1313/SyntaxTextAreaFX/blob/master/src/in/co/s13/meta/Generator.java))**
-
-      .core-keywords {
-          -fx-fill:#3D9970;
-          -fx-font-weight: bold;
-      }
-
-And Last change in Ansforth94.java file is returning `CORE_KEYWORDS` in a `ArrayList` under `getKeywords` method.
-
-
-    @Override
-    public ArrayList<String> getKeywords() {
-        ArrayList<String> keywordList = new ArrayList<>();
-        keywordList.addAll(Arrays.asList(CORE_KEYWORDS));
-        return keywordList;
+    .core-keywords {
+        -fx-fill: #3D9970;
+        -fx-font-weight: bold;
     }
 
-and last but not least add case for the language under `loadLanguage()` method as
+### File-extension detection
 
-     case ansforth94:
-                syntax= new Syntax(new Ansforth94());
-                break;
-            
-
-See [Commit](https://github.com/deepsidhu1313/SyntaxTextAreaFX/commit/166aec28ce7724d51ad2c392eca00cff6a52835b) for all the changes
+`SyntaxTextAreaFX.languageForFile(String fileName)` picks a language by
+matching the file's extension against `LANGS` enum names directly — a file
+ending in `.ansforth94` would resolve automatically with no extra wiring.
+Real extensions rarely match the enum name exactly, though (`.py` vs.
+`python`), which is what the separate `FILE_TYPES`/`ALT_FILE_TYPES`
+mechanism further down in `SyntaxTextAreaFX.java` maps — that part of the
+class predates `languageForFile` and is unrelated to adding highlighting
+rules; skip it unless you're specifically adding extension recognition.
