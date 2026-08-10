@@ -7,116 +7,120 @@
 - [x] awk
 - [x] bennugd
 - [x] bibtex
-- [X] bluespec
-- [X] boo
-- [X] c
-- [ ] cg
-- [ ] changelog
-- [X] chdr
-- [ ] cmake
-- [ ] cobol
-- [X] cpp
-- [X] cpphdr
-- [ ] csharp
-- [ ] css
-- [ ] csv
-- [ ] cuda
-- [ ] d
-- [ ] def
-- [ ] desktop
-- [X] diff
-- [ ] docbook
-- [ ] dosbatch
-- [ ] dot
-- [ ] dpatch
-- [ ] dtd
-- [ ] eiffel
-- [ ] erlang
-- [ ] fcl
-- [X] forth
-- [X] fortran
-- [ ] fsharp
-- [ ] gap
-- [ ] gdb-log
-- [ ] genie
-- [ ] glsl
-- [ ] go
-- [ ] gtk-doc
-- [ ] gtkrc
-- [ ] haddock
-- [ ] haskell
-- [ ] haskell-literate
-- [ ] html
-- [ ] idl
-- [ ] idl-exelis
-- [ ] imagej
-- [ ] ini
+- [x] bluespec
+- [x] boo
+- [x] c
+- [x] cg
+- [x] changelog
+- [x] chdr
+- [x] cmake
+- [x] cobol
+- [x] cpp
+- [x] cpphdr
+- [x] csharp
+- [x] css
+- [x] csv
+- [x] cuda
+- [x] d
+- [x] def
+- [x] desktop
+- [x] diff
+- [x] docbook
+- [x] dosbatch
+- [x] dot
+- [x] dpatch
+- [x] dtd
+- [x] eiffel
+- [x] erlang
+- [x] fcl
+- [x] forth
+- [x] fortran
+- [x] fsharp
+- [x] gap
+- [x] gdb-log
+- [x] genie
+- [x] glsl
+- [x] go
+- [x] gtk-doc
+- [x] gtkrc
+- [x] haddock
+- [x] haskell
+- [x] haskell-literate
+- [x] html
+- [x] idl
+- [x] idl-exelis
+- [x] imagej
+- [x] ini
 - [ ] j
-- [ ] jade
+- [x] jade
 - [x] java
-- [ ] javascript
-- [ ] json
-- [ ] julia
-- [ ] latex
-- [ ] lex
-- [ ] libtool
-- [ ] llvm
-- [ ] lua
-- [ ] m4
-- [ ] makefile
-- [ ] mallard
-- [ ] markdown
-- [ ] matlab
-- [ ] mediawiki
-- [ ] meson
-- [ ] modelica
-- [ ] mxml
-- [ ] nemerle
-- [ ] nemo_action
-- [ ] netrexx
-- [ ] nsis
-- [X] objc
-- [ ] objj
-- [ ] ocaml
-- [ ] ocl
-- [ ] octave
-- [ ] ooc
-- [ ] opal
-- [ ] opencl
-- [ ] pascal
-- [ ] perl
-- [ ] php
-- [ ] pig
-- [ ] pkgconfig
-- [ ] po
-- [ ] prolog
-- [ ] protobuf
-- [ ] puppet
-- [ ] python
-- [ ] python3
-- [ ] R
-- [ ] rpmspec
-- [ ] rst
-- [ ] ruby
-- [ ] rust
-- [ ] scala
-- [ ] scheme
-- [ ] scilab
-- [ ] sh
-- [ ] sml
-- [ ] sparql
-- [ ] sql
-- [ ] sweave
-- [ ] systemverilog
-- [ ] t2t
-- [ ] tcl
-- [ ] texinfo
-- [ ] thrift
-- [ ] vala
-- [ ] vbnet
-- [ ] verilog
-- [ ] vhdl
-- [ ] xml
-- [ ] xslt
-- [ ] yacc
-- [ ] yaml
+- [x] javascript
+- [x] json
+- [x] julia
+- [x] latex
+- [x] lex
+- [x] libtool
+- [x] llvm
+- [x] lua
+- [x] m4
+- [x] makefile
+- [x] mallard
+- [x] markdown
+- [x] matlab
+- [x] mediawiki
+- [x] meson
+- [x] modelica
+- [x] mxml
+- [x] nemerle
+- [x] nemo_action
+- [x] netrexx
+- [x] nsis
+- [x] objc
+- [x] objj
+- [x] ocaml
+- [x] ocl
+- [x] octave
+- [x] ooc
+- [x] opal
+- [x] opencl
+- [x] pascal
+- [x] perl
+- [x] php
+- [x] pig
+- [x] pkgconfig
+- [x] po
+- [x] prolog
+- [x] protobuf
+- [x] puppet
+- [x] python
+- [x] python3
+- [x] R
+- [x] rpmspec
+- [x] rst
+- [x] ruby
+- [x] rust
+- [x] scala
+- [x] scheme
+- [x] scilab
+- [x] sh
+- [x] sml
+- [x] sparql
+- [x] sql
+- [x] sweave
+- [x] systemverilog
+- [x] t2t
+- [x] tcl
+- [x] texinfo
+- [x] thrift
+- [x] vala
+- [x] vbnet
+- [x] verilog
+- [x] vhdl
+- [x] xml
+- [x] xslt
+- [x] yacc
+- [x] yaml
+
+`j` is the one language left unchecked: its keyword definitions embed
+gtksourceview template syntax (`%{valid-name}`) that isn't valid regex on
+its own, so no highlighting rules were generated for it.
