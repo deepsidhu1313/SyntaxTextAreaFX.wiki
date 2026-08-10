@@ -71,11 +71,19 @@ class in `src/main/resources/res/css/default/<language>.css`, e.g. for a
 
 ### File-extension detection
 
-`SyntaxTextAreaFX.languageForFile(String fileName)` picks a language by
-matching the file's extension against `LANGS` enum names directly — a file
-ending in `.ansforth94` would resolve automatically with no extra wiring.
-Real extensions rarely match the enum name exactly, though (`.py` vs.
-`python`), which is what the separate `FILE_TYPES`/`ALT_FILE_TYPES`
-mechanism further down in `SyntaxTextAreaFX.java` maps — that part of the
-class predates `languageForFile` and is unrelated to adding highlighting
-rules; skip it unless you're specifically adding extension recognition.
+`SyntaxTextAreaFX.languageForFile(String fileName)` is the one mechanism
+for turning a file name into a `LANGS` value. It matches the extension
+against `LANGS` enum names directly first (a file ending in
+`.ansforth94` resolves automatically, no extra wiring needed), then falls
+back to a curated `EXTENSION_ALIASES` map for real extensions that don't
+match the enum name (`.py` -> `python`, `.h` -> `chdr`, and so on), and
+recognises bare `Makefile`/`GNUmakefile` by name since they carry no
+extension at all.
+
+If you're adding a language whose real-world file extension won't match
+its `LANGS` name, add it to `EXTENSION_ALIASES` — don't invent a second
+mechanism. This used to be two separate, redundant systems:
+`languageForFile`, plus an older `FILE_TYPES`/`ALT_FILE_TYPES`/
+`getCodingStyleFromFileType` chain that only ever covered the original 19
+implemented languages and silently went stale as the other 100 were
+added. They've since been consolidated into the one above.
